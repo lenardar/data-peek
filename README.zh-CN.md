@@ -1,10 +1,12 @@
 # Data Peek
 
+一款轻量级的 macOS 原生科研数据阅读器。
+
 [English](README.md) · 简体中文
 
 **代码都交给 AI 跑了，想看一眼数据，还得自己打开 RStudio 或 Stata 吗？**
 
-Data Peek 是一款轻量的 Mac 原生数据查看器。点一下列名，就能对照原表看缺失率和分布。也可以通过 [Data Peek 技能](skills/data-peek) 直接问 Codex：
+点一下列名，就能对照原表看缺失率和分布。也可以用 [Data Peek 技能](skills/data-peek) 直接问 Codex。
 
 > 给我看看健康评分这一列，缺了多少，分布长什么样？
 

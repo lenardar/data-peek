@@ -1,10 +1,12 @@
 # Data Peek
 
+A lightweight, native macOS viewer for research data.
+
 English · [简体中文](README.zh-CN.md)
 
 **If AI runs the code, why open RStudio or Stata just to peek at the data?**
 
-Data Peek is a lightweight, native macOS viewer for research data. Click a column to see missing values and its distribution alongside the original table. Or ask Codex with the [Data Peek skill](skills/data-peek):
+Click a column to see its missing rate and distribution alongside the original table. Or use the [Data Peek skill](skills/data-peek) to ask Codex directly.
 
 > Show me the health scores. How many are missing, and what does the distribution look like?
 
