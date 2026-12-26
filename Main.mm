@@ -144,7 +144,8 @@ static NSArray* dataExtensions(){static NSArray* list=@[@"dta",@"csv",@"tsv",@"t
  grid=table(p,self);grid.headerView=[[ClickHeader alloc]initWithFrame:grid.headerView.frame];grid.gridStyleMask=NSTableViewSolidVerticalGridLineMask|NSTableViewSolidHorizontalGridLineMask;grid.gridColor=[NSColor.labelColor colorWithAlphaComponent:.10];grid.rowHeight=24;grid.intercellSpacing=NSMakeSize(10,1);grid.usesAlternatingRowBackgroundColors=NO;
  page.alignment=NSTextAlignmentRight;prev.toolTip=@"上一组列";next.toolTip=@"下一组列";status=label(p,12);status.textColor=NSColor.secondaryLabelColor;
  [self setupImports:p];[self setupFolder:p];
- w.contentView.wantsLayer=YES;w.contentView.layer.backgroundColor=NSColor.windowBackgroundColor.CGColor;w.delegate=self;[self layout];[w center];[w makeKeyAndOrderFront:nil];[NSApp activateIgnoringOtherApps:YES];
+ // Let AppKit update the window background when the system appearance changes.
+ w.delegate=self;[self layout];[w center];[w makeKeyAndOrderFront:nil];[NSApp activateIgnoringOtherApps:YES];
 #ifndef SMOKE
  [self startCommands];
 #endif
