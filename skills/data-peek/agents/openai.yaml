@@ -1,7 +1,7 @@
 interface:
   display_name: "Data Peek"
-  short_description: "在 Mac 上打开本地数据，定位变量、查看分布或展示只读 SQL 查询结果"
-  default_prompt: "用 $data-peek 打开我指定的数据文件，直接在窗口里展示我想看的变量或查询结果。"
+  short_description: "在 Mac 上快速预览本地文件、浏览数据目录或查看单列分布"
+  default_prompt: "用 $data-peek 打开我指定的文件或文件夹，让我快速看一下。"
 
 policy:
   allow_implicit_invocation: true

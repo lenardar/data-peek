@@ -1,29 +1,29 @@
 ---
 name: data-peek
-description: 在 macOS 上用 Data Peek 直接展示本地研究数据。用户说「给我看数据」「把这张表打开」「看看这个变量的分布或缺失率」「展示分组人数」、查看数据文件夹，或提到 Data Peek、DataPik、DTA Peek 时使用。适合 CHARLS 等本地 DTA、CSV、TSV、分隔 TXT、JSON、JSONL、NDJSON、RData、RDA、RDS。纯概念问答、仅要求后台计算、编辑数据或明确指定其他软件时无需打开窗口。
+description: 在 macOS 上用 Data Peek 快速预览任意来源的本地数据文件或文件夹。适用于“给我看看这张表”“打开刚生成的结果”“看看这一列的分布或缺失率”“按类别汇总给我看”等明确想在窗口查看数据的请求。支持 DTA、CSV、TSV、分隔 TXT、JSON、JSONL、NDJSON、RData、RDA、RDS。仅讨论数据、阅读手册、解释概念、后台计算或修改软件和技能时不自动打开窗口。
 ---
 
 # Data Peek
 
-目标是让用户直接在自己的 Mac 窗口里看到请求的数据。根据对话和本地文件确认路径，直接运行安装版。用户没有要求操作教程时，不要只贴命令。尊重“只在聊天里回答”或“不打开软件”的要求。
+用户想看什么，就把窗口停在对应的视图。只说“打开看看”时展示原表，不替用户选择分析主题、挑列或运行查询。用户指定其他工具、只要文字回答或不想打开窗口时遵循其要求。
 
-## 定位数据
+## 确认对象
 
-- 优先用用户指定的文件、年份和模块。只有简称时，先查当前项目或已知目录。若使用分年份归档的 CHARLS 数据，在用户指定的数据目录下查找 `<年份>/data/extracted/`，常规模块在 `main`，血检在 `blood`。不同年份文件大小写和字段可能不同。先核实文件和字段，多个候选会改变结果时再询问。
-- 用真实字段名传给 `--column`。中文概念不够明确时，先查变量标签、编码或问卷。可用 pandas 的 `pd.read_stata(path, iterator=True).variable_labels()` 只读 DTA 元数据。避免把跳题、未标注编码或特殊数值直接当作缺失。
-- 文件夹请求只列目录，使用 `open` 加目录路径，不批量打开其中的文件。Excel 工作簿不受支持。
+- 优先使用用户给出的路径、当前对话中明确指代的文件或刚生成的结果。必要时只在相关工作目录查找。不要预设数据集、磁盘、目录结构或字段名。仍有多个合理候选时，简短询问。
+- 只给出文件夹时，列出目录即可，不批量打开其中的文件。若要看某一列，按需核对真实列名、表头或字段标签。文件格式不支持时说明限制，不擅自转换或改写原文件。
 
-## 调用安装版
+## 展示数据
 
-用命令行工具执行。GUI 和本地进程通信需要在允许访问 macOS 桌面的环境运行。使用绝对路径，正确引用空格、中文及 SQL。以下示例假定已将 CHARLS_ROOT 设为实际的 CHARLS 根目录，各行均为独立示例，按需求选一条。一个窗口会复用，最后停留在用户要看的视图。
+使用安装版命令行。以下是调用模板，按请求选择一种，将参数替换为已确认的路径和字段，保留引用。需要访问 macOS 桌面。
 
 ```sh
-"/Applications/Data Peek.app/Contents/MacOS/DataPeek" --cli open "$CHARLS_ROOT/2011/data/extracted/main"
-"/Applications/Data Peek.app/Contents/MacOS/DataPeek" --cli open "$CHARLS_ROOT/2011/data/extracted/main/demographic_background.dta"
-"/Applications/Data Peek.app/Contents/MacOS/DataPeek" --cli open "$CHARLS_ROOT/2011/data/extracted/main/demographic_background.dta" --column rgender
-"/Applications/Data Peek.app/Contents/MacOS/DataPeek" --cli query "$CHARLS_ROOT/2011/data/extracted/main/demographic_background.dta" 'SELECT rgender, COUNT(*) AS n FROM data GROUP BY rgender ORDER BY n DESC'
+app="/Applications/Data Peek.app/Contents/MacOS/DataPeek"
+"$app" --cli open "$folder"
+"$app" --cli open "$file"
+"$app" --cli open "$file" --column "$column"
+"$app" --cli query "$file" "$sql"
 ```
 
-- 要看单列、类别、分布、缺失率或密度图时，用 `open … --column`。程序按变量类型显示频数或密度图。列名匹配失败时，核对后重试。
-- 要看筛选结果、分组或汇总时，用 `query`，只执行单条只读 SQLite SELECT，表名为 `data`，缺失为 NULL。引用带点号的 JSON 字段用双引号，比如 `"coverage.rate"`。DTA 按原始编码查询。预览最多 1,000 行、128 列，超宽表请明确指定列名。命令行没有 R 对象选择或数组展开参数，不能假定已选中某个非默认对象。
-- 查看退出码和反馈。成功后简短说明已显示哪个文件、字段或查询。查询返回的行数是结果行数，不能作为样本数。若还要在聊天里报告具体结果，另行只读核实所需汇总，避免输出不必要的原始记录。失败时明确说明原因，不声称已经显示。
+- 文件或目录预览用 `open`。查看单列的类别、频数、分布或缺失率用 `--column`。窗口会复用，避免依次执行所有模板。
+- 需要筛选或分组时，使用单条只读 SQLite `SELECT`，表名为 `data`，缺失为 `NULL`。对含空格或点号的列名使用 SQL 双引号。DTA 查询使用原始编码。结果最多预览 1,000 行、128 列，超宽表明确指定列名。CLI 不能选择非默认 R 对象或执行数组展开。
+- 检查退出码和窗口反馈。成功后简短说明显示了什么。查询返回的行数仅指预览行数。用户若还需要具体数值，另行只读核实。失败时说明原因，不声称已展示。
