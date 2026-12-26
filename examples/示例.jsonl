@@ -1,0 +1,3 @@
+{"city":"示例市甲","year":2024,"product":"示例方案 A","coverage":{"deductible":10000,"rate":0.8},"drugs":[{"name":"示例药品 A","rate":0.8},{"name":"示例药品 B","rate":0.6}]}
+{"city":"示例市乙","year":2025,"product":"示例方案 B","coverage":{"deductible":5000,"rate":0.7},"drugs":[{"name":"示例药品 C","rate":0.75}]}
+{"city":"示例市丙","year":2025,"product":"示例方案 C","coverage":{"deductible":null},"drugs":[]}

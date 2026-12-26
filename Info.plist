@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.dtapeek.viewer</string>
+<key>CFBundleExecutable</key><string>DataPeek</string>
+<key>CFBundleName</key><string>Data Peek</string>
+<key>CFBundleDisplayName</key><string>Data Peek</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleIconFile</key><string>Peek.icns</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>Stata Data</string>
+<key>CFBundleTypeExtensions</key><array><string>dta</string></array>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>Alternate</string>
+</dict><dict>
+<key>CFBundleTypeName</key><string>Delimited Text</string>
+<key>CFBundleTypeExtensions</key><array><string>csv</string><string>tsv</string><string>txt</string></array>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>Alternate</string>
+</dict><dict>
+<key>CFBundleTypeName</key><string>JSON and R data</string>
+<key>CFBundleTypeExtensions</key><array><string>json</string><string>jsonl</string><string>ndjson</string><string>RData</string><string>rdata</string><string>rda</string><string>rds</string></array>
+<key>CFBundleTypeRole</key><string>Viewer</string><key>LSHandlerRank</key><string>Alternate</string>
+</dict></array></dict></plist>
