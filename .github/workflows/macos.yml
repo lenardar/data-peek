@@ -1,0 +1,37 @@
+name: Build macOS DMG
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test CSV, JSON, pagination and SQL on synthetic data
+        run: |
+          set -eu
+          for suite in TestCSV TestPages; do
+            clang++ -std=c++17 -O2 -fobjc-arc -framework Foundation -lsqlite3 -lz "$suite.mm" -o "$RUNNER_TEMP/$suite"
+            "$RUNNER_TEMP/$suite"
+          done
+      - name: Build and verify universal disk image
+        run: bash scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Data-Peek-macOS-universal
+          path: |
+            dist/*.dmg
+            dist/*.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

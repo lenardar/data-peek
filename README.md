@@ -2,6 +2,45 @@
 
 轻量级 macOS 原生数据预览器，支持 Stata、分隔文本、JSON 和常见 R 数据文件。
 
+[![构建 macOS DMG](https://github.com/lenardar/data-peek/actions/workflows/macos.yml/badge.svg)](https://github.com/lenardar/data-peek/actions/workflows/macos.yml)
+
+![Data Peek 中的模拟调查表，左侧显示变量缺失率，右侧显示健康评分密度曲线和中位数](docs/screenshots/density.png)
+
+点击列名就能看分布。示例中有 3,200 条模拟记录，健康评分缺失 119 条，右侧曲线使用其余 3,081 条记录。所有截图均使用虚构数据。
+
+<details>
+<summary>分类变量　查看地区频数和有效占比</summary>
+
+![地区类别与频数条形图](docs/screenshots/categories.png)
+
+</details>
+
+<details>
+<summary>只读 SQL　按年龄分组，查看人数和平均评分</summary>
+
+![SQL 查询编辑框及分组结果](docs/screenshots/query.png)
+
+</details>
+
+<details>
+<summary>JSON 树形视图　展开保障条款和嵌套数组</summary>
+
+![JSONL 示例的记录树和数组字段路径](docs/screenshots/tree.png)
+
+</details>
+
+## 下载与安装
+
+在 [GitHub Actions](https://github.com/lenardar/data-peek/actions/workflows/macos.yml) 打开最近一次成功的构建，登录 GitHub 后从 **Artifacts** 下载 `Data-Peek-macOS-universal`。解压后可在同一目录执行以下命令核对文件，然后打开 DMG，将 Data Peek 拖入 Applications。
+
+```sh
+shasum -a 256 -c Data-Peek-macOS-universal.dmg.sha256
+```
+
+支持 macOS 13.3 及以上，安装包包含 Apple Silicon 和 Intel 两种架构。当前构建使用 ad hoc 签名，未经 Apple 公证，macOS 可能阻止首次打开。也可以按下文从源码构建。
+
+推送到 `main`、推送 `v*` 标签或在 Actions 手动运行都会生成 DMG 和 SHA-256 校验文件，构建产物保留 30 天。可使用 `bash scripts/package.sh` 在本地生成同样的通用安装包，输出到 `dist/`。
+
 ## 快速开始
 
 在装有 Xcode Command Line Tools 的 Mac 上，从仓库根目录运行以下命令，用模拟数据体验预览和变量分布。
@@ -10,6 +49,8 @@
 sh build.sh
 ./datapeek open examples/示例.jsonl --column coverage.rate
 ```
+
+要复现截图中的模拟调查表，可在安装了 pandas 的 Python 环境运行 `python3 examples/survey.py`，再用 `./datapeek open Survey.dta --column score` 查看。
 
 在 Finder 用「打开方式 → Data Peek」打开文件，或在 macOS 顶部菜单选「文件 → 打开…」（⌘O）。应用只读原文件，不改动 Stata 的默认关联。退出用 ⌘Q。
 
